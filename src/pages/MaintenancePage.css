@@ -1,0 +1,54 @@
+.maintenance-page {}
+
+.maintenance-layout {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.maintenance-sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 80px;
+}
+
+.upcoming-item {
+  padding: 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  margin-bottom: 8px;
+  transition: all var(--transition);
+}
+.upcoming-item:hover { border-color: var(--border-glow); }
+.upcoming-item:last-child { margin-bottom: 0; }
+
+/* Reuse status-chips from complaints */
+.status-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.status-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-color);
+  background: rgba(255,255,255,0.03);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  transition: all var(--transition);
+}
+.status-chip:hover { color: var(--text-primary); border-color: var(--accent-blue); }
+.status-chip.active { background: rgba(59,130,246,0.15); color: var(--accent-blue-light); border-color: rgba(59,130,246,0.3); }
+
+@media (max-width: 900px) {
+  .maintenance-layout { flex-direction: column; }
+  .maintenance-sidebar { width: 100%; position: static; }
+}
